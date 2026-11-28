@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="header">
+        <h1>NEON PATHFINDER</h1>
+        <p class="subtitle">Watch algorithms and find the shortest path.</p>
+    </header>
+
+    <section class="controls">
+        <div class="dropdown-group">
+            <div class="tooltip-wrap" data-tooltip="Choose a pathfinding algorithm to explore the grid">
+                <select id="algorithm-select" aria-label="Select Algorithm"
+                    title="Choose a pathfinding algorithm to explore the grid">
+                    <option value="astar">A* Search</option>
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                    <option value="dfs">Depth-First Search (DFS)</option>
+                </select>
+            </div>
+            <p id="algo-description" class="algo-desc"></p>
+        </div>
+
+        <div class="speed-control" data-tooltip="Adjust the animation speed (Slow to Turbo)"
+            title="Adjust the animation speed (Slow to Turbo)">
+            <label for="speed-slider" class="speed-label">
+                Speed: <span id="speed-value">Fast</span>
+            </label>
+            <input type="range" id="speed-slider" min="1" max="100" value="75" aria-label="Animation Speed" />
+        </div>
+
+        <div class="button-group">
+            <button id="visualize-btn" class="btn primary"
+                data-tooltip="Run the selected algorithm and animate the path"
+                title="Run the selected algorithm and animate the path">
+                Visualize
+            </button>
+
+            <button id="generate-maze-btn" class="btn accent" data-tooltip="Generate a random solvable maze on the grid"
+                title="Generate a random solvable maze on the grid">
+                Generate Maze
+            </button>
+
+            <button id="clear-path-btn" class="btn" data-tooltip="Clear visited nodes and path while keeping walls"
+                title="Clear visited nodes and path while keeping walls">
+                Clear Path
+            </button>
+
+            <button id="clear-walls-btn" class="btn danger" data-tooltip="Remove all walls and reset the entire board"
+                title="Remove all walls and reset the entire board">
+                Clear Walls
+            </button>
+
+            <button id="help-btn" class="btn help-btn" aria-label="Open Quick Guide"
+                data-tooltip="Open quick start instructions" title="Open quick start instructions">
+                ?
+            </button>
+        </div>
+    </section>
+
+    <section class="hud">
+        <div class="legend" aria-label="Map Legend">
+            <div class="legend-item" data-tooltip="Starting point (drag on grid to move)">
+                <span class="box start"></span>
+                <span>Start</span>
+            </div>
+            <div class="legend-item" data-tooltip="Target destination (drag on grid to move)">
+                <span class="box end"></span>
+                <span>End</span>
+            </div>
+            <div class="legend-item" data-tooltip="Impassable barrier (click and drag to draw)">
+                <span class="box wall"></span>
+                <span>Wall</span>
+            </div>
+            <div class="legend-item" data-tooltip="Nodes explored during the search">
+                <span class="box visited"></span>
+                <span>Visited</span>
+            </div>
+            <div class="legend-item" data-tooltip="Final route found from Start to End">
+                <span class="box path"></span>
+                <span>Path</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-badge" data-tooltip="Total cells explored by the algorithm">
+                <span class="stat-label">Visited:</span>
+                <span id="visited-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-badge" data-tooltip="Number of steps in the final route">
+                <span class="stat-label">Path Length:</span>
+                <span id="path-length" class="stat-value">0</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="grid-wrapper">
+        <div id="grid" class="grid"></div>
+    </main>
+
+    <p class="grid-hint">Drag the green and red nodes to move them</p>
+
+    <!-- Welcome Popup Modal -->
+    <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <button id="modal-x-btn" class="modal-close" aria-label="Close popup" data-tooltip="Close guide">
+                &times;
+            </button>
+
+            <h2 id="modal-title">HOW TO USE</h2>
+            <p class="modal-intro">Follow these 3 quick steps to start visualizing:</p>
+
+            <ol class="steps-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <span><strong>Drag to draw walls</strong> (or drag Start/End nodes to move them).</span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span><strong>Pick an algorithm</strong> from the dropdown menu.</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span><strong>Click "Visualize"</strong> to watch it find the shortest path.</span>
+                </li>
+            </ol>
+
+            <button id="close-modal-btn" class="btn primary modal-cta">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
